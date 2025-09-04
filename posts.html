@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts • JSONPlaceholder</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="loader-overlay"><div class="loader"></div></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>Posts</h1>
+      <div class="nav">
+        <a class="btn" href="index.html">← Dashboard</a>
+        <button class="btn" onclick="toggleTheme()"><span id="themeLabel"></span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="searchbar">
+        <input id="searchInput" type="text" placeholder="Search by title or content....">
+        <button class="btn success" id="btnOpenNew">Add Post + </button>
+      </div>
+      <div id="posts" class="post-list"></div>
+    </div>
+  </div>
+
+  <!-- Create/Edit Modal -->
+  <div id="postModal" class="modal">
+    <div class="modal-card animate__animated animate__zoomIn">
+      <h3 id="postModalTitle">Add Post</h3>
+      <div class="row"><label>Title</label><input id="pTitle" type="text"></div>
+      <div class="row"><label>Body</label><textarea id="pBody" rows="5"></textarea></div>
+      <div class="row"><label>User Id (Optional)</label><input id="pUserId" type="number" min="1"></div>
+      <div class="actions">
+        <button class="btn" onclick="closePostModal()">Cancel</button>
+        <button class="btn primary" id="btnSavePost">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/posts.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard • JSONPlaceholder</title>
+
+  <!-- Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="loader-overlay"><div class="loader animate__animated animate__pulse"></div></div>
+
+  <div class="container">
+    <div class="header">
+      <h1 class="animate__animated animate__fadeInDown">Dashboard</h1>
+      <div class="nav">
+        <a class="btn" href="users.html">👤 users</a>
+        <a class="btn" href="posts.html">📝 posts</a>
+        <button class="btn" onclick="toggleTheme()"><span id="themeLabel">Light</span></button>
+      </div>
+    </div>
+
+    <div class="grid cards-3">
+      <div class="card animate__animated animate__fadeInUp">
+        <div class="stat-title">Users</div>
+        <div class="stat-value" id="statUsers">-</div>
+      </div>
+      <div class="card animate__animated animate__fadeInUp">
+        <div class="stat-title">Posts</div>
+        <div class="stat-value" id="statPosts">-</div>
+      </div>
+      <div class="card animate__animated animate__fadeInUp">
+        <div class="stat-title">Comments</div>
+        <div class="stat-value" id="statComments">-</div>
+      </div>
+    </div>
+   
+    <p class="footer"> This is a training project simulating aN ADMIN dashboard source: JSONPlaceholder </p>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    initTheme();
+    (async function(){
+      try{
+        showLoader();
+        const [users, posts, comments] = await Promise.all([
+          fetch(API.users).then(r=>r.json()),
+          fetch(API.posts).then(r=>r.json()),
+          fetch('https://jsonplaceholder.typicode.com/comments').then(r=>r.json())
+        ]);
+        $('#statUsers').text(users.length);
+        $('#statPosts').text(posts.length);
+        $('#statComments').text(comments.length);
+        // toastr.success('dashboard refreshed successfully');
+      }catch(e){
+        console.error(e);
+        toastr.error('error in dashboard loading');
+      }finally{
+        hideLoader();
+      }
+    })();
+  </script>
+</body>
+</html>

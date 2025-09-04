@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users • JSONPlaceholder</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="loader-overlay"><div class="loader"></div></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>Users</h1>
+      <div class="nav">
+        <a class="btn" href="index.html">← Dashboard</a>
+        <button class="btn" onclick="toggleTheme()"><span id="themeLabel"></span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <table id="usersTable" class="display" style="width:100%">
+        <thead>
+          <tr>
+            <th>⭐</th>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Company</th>
+            <th>Controls</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Simple modal for "Show" -->
+  <div id="viewModal" class="modal">
+    <div class="modal-card animate__animated animate__zoomIn">
+      <h3>User Info</h3>
+      <div id="viewContent"></div>
+      <div class="actions">
+        <button class="btn" onclick="closeView()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-card animate__animated animate__zoomIn">
+      <h3>Edit User</h3>
+      <form id="editForm">
+        <input type="hidden" id="editId">
+
+        <div class="row">
+          <label for="editName">Name</label>
+          <input type="text" id="editName" required>
+        </div>
+        <div class="row">
+          <label for="editUsername">Username</label>
+          <input type="text" id="editUsername" required>
+        </div>
+        <div class="row">
+          <label for="editEmail">Email</label>
+          <input type="email" id="editEmail" required>
+        </div>
+        <div class="row">
+          <label for="editPhone">Phone</label>
+          <input type="text" id="editPhone">
+        </div>
+        <div class="row">
+          <label for="editCompany">Company</label>
+          <input type="text" id="editCompany">
+        </div>
+        <div class="row">
+          <label for="editCity">City</label>
+          <input type="text" id="editCity">
+        </div>
+        <div class="row">
+          <label for="editStreet">Street</label>
+          <input type="text" id="editStreet">
+        </div>
+        <div class="row">
+          <label for="editWebsite">Website</label>
+          <input type="text" id="editWebsite">
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn success">Save</button>
+          <button type="button" class="btn" onclick="closeEdit()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/users.js"></script>
+</body>
+</html>
